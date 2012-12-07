@@ -1,6 +1,6 @@
 # Turbine Intro
 # The Elevator Pitch
-Netflix has a SOA architecture that uses a complex web of distributed systems and services to deliver a compelling experience to its members. Each of these systems can fail independently, but complicated interwoven interactions between them can lead to larger side effects across multiple systems. To help diagnose these issues, teams at Netflix use a variety of tools, one of them being a realtime dashboard, which has been cited in earlier blog posts such as [Making The API More Resilient](http://techblog.netflix.com/2011/12/making-netflix-api-more-resilient.html).
+Netflix uses a SOA to deliver a compelling experience to its members. Each service in the architecture can fail independently, but due to complicated interactions between services, a failure in one service often times affects many. To help diagnose these issues, teams at Netflix use a variety of tools, one of them being a realtime dashboard, which was cited in the blog post [Making The API More Resilient](http://techblog.netflix.com/2011/12/making-netflix-api-more-resilient.html).
 
 Here is a snapshot of the dashboard being used to monitor several systems across the company. 
 
