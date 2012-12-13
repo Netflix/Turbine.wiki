@@ -2,12 +2,12 @@ Turbine is setup to work directly with [Hystrix](https://github.com/Netflix/Hyst
 
 # Steps
 
-# Get a Hystrix server up and running
+## Get a Hystrix server up and running
 Use the [Hystrix Getting Started Guide](https://github.com/Netflix/Hystrix/wiki/Getting-Started) in case you don't already have a server running Hystrix. 
 
 Note that when Turbine starts, it requires your Turbine enabled servers to be up and running. If they aren't it will just try to re-connect to your servers and you will not get any data. 
 
-# Get Turbine installed
+## Get Turbine installed
 
 ### Get the binaries
 Turbine ships as a library (jar) and a web-app (war) as well. You can directly fetch the artifacts from [Maven Central Repo](http://search.maven.org/). 
@@ -42,7 +42,7 @@ You need to init the Turbine Aggregator to start monitoring your servers. Note t
 TurbineInit.init();
 ```
 
-# Configure Turbine
+## Configure Turbine
 Once your Turbine server is ready to go, you will need to tell Turbine what servers to monitor and how. By default Turbine can read the server list from config. Turbine uses [Archaius](https://github.com/Netflix/Archaius) for it's configuration mechanism. You can use their [Getting Started Guide](https://github.com/Netflix/archaius/wiki/Getting-Started), but early integration is really simple if you are not using them already. By default Archaius looks for a file called **config.properties** on the classpath. Just add this file to the classpath and edit it's contents to be like so
 
 ```
@@ -59,7 +59,7 @@ Note that you just need to provide the suffix here. Hence if you connection path
 
 Then your property needs to be set to ***:myPort/myConnectionUri***
 
-# Start Turbine
+## Start Turbine
 Now start your webapp and you should see some helpful logging from Turbine similar to this ...
 
 ```
@@ -80,7 +80,7 @@ INFO: Server startup in 874 ms
 
 You will be able to see **InstanceObservable** discovering your instances and then Turbine will init a connection to your hosts. 
 
-# Connect to Turbine
+## Connect to Turbine
 Now connect with Turbine and you should see the aggregate output similar to what is shown below. 
 
 ```
