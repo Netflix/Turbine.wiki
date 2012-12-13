@@ -1,6 +1,7 @@
-Turbine is setup to work directly with [Hystrix](https://github.com/Netflix/Hystrix). It can be used independently as well but requires a different setup. If you are using this outside the context of Hystrix, then refer to this section for setting up your own Turbine enabled server and then just skip the first step and follow the rest of the procedure as is.
+Turbine is setup to work directly with [Hystrix](https://github.com/Netflix/Hystrix). It can be used independently as well but requires a different setup. If you are using Turbine outside the context of Hystrix, then refer to the section for setting up your own Turbine enabled server, after which you can skip the first step and follow the rest of the procedure as is.
 
-Steps
+# Steps
+
 # Get a Hystrix server up and running
 Use the [Hystrix Getting Started Guide](https://github.com/Netflix/Hystrix/wiki/Getting-Started) in case you don't already have a server running Hystrix. 
 
