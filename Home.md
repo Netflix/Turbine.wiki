@@ -16,7 +16,7 @@ The metrics visible in the dashboard are sourced from [Hystrix](https://github.c
 
 * Netflix uses a single deployment of Turbine to power many teams' dashboards.
 * Turbine is explicitly configured to monitor [Hystrix](https://github.com/Netflix/Hystrix/wiki) metrics across several key systems. Configuration is expressed in the form of **clusters**, which is Turbine's way of understanding a logical group of servers to be monitored for the same set of metrics. 
-* Turbine automatically discovers and connects to server instances using Netflix's [Eureka](https://github.com/Netflix/eureka) service. 
+* Turbine automatically discovers and connects to server instances using Netflix's [Eureka](https://github.com/Netflix/eureka) service. Note that the eureka impl plugin hasn't been open sourced yet, coming soon. 
 * Data is streamed over persistent connections from each server instance to Turbine over http. Note that the protocol here is not request-response oriented, the data is constantly sent over the same connection without ever closing it. 
 * Turbine accommodates servers coming and going. It quickly discovers new instances, opens connections to them, and also tears down connections to instances that have gone away. In adverse network conditions, Turbine repeatedly tries to access the instances (with backoff) unless told otherwise. 
 * Turbine has an aggregator that collects metrics sent from individual machines to give users a global view of the system. 
