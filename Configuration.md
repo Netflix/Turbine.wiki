@@ -40,28 +40,67 @@ Turbine needs to know how to connect to your servers. You do this using a connec
 
 #### Global Config
 ```
-turbine.instanceUrlSuffix=:80/my.custom.stream
+turbine.instanceUrlSuffix=:7080/my.custom.stream
 ```
 #### Config only for canary cluster
 ```
-turbine.instanceUrlSuffix.weather-svc-prod=:80/my.custom.canary.stream
+turbine.instanceUrlSuffix.weather-svc-prod=:7080/my.custom.canary.stream
 ```
 Note that these connection paths must be supported by your servers, else Turbine will not be able to connect to them. 
 Also note the colon and the port no included in the config. Turbine connects to your servers like so ...
-<code>
+```java
     String url =  "http://"  + hostname + urlConfigProperty.get();
-</code>
-Hence if your connection url to your host was 
 ```
-http://{weather-svc-hostname}:7080/weatherService/hystrix.stream
-``` 
-Then your url connection config should be 
+Hence if your connection url to your host was  _**http://{weather-svc-hostname}:7080/weatherService/hystrix.stream**_
+then your url connection config should be 
 ```
 turbine.instanceUrlSuffix=:7080/weatherService/hystrix.stream
 ```
 
 ## InstanceDiscovery config
 
+**InstanceDiscovery** component is used to tell Turbine what servers to connect to for each of your configured clusters. The InstanceDiscovery interface is really simple and looks like 
+```java
+public interface InstanceDiscovery {
+    
+    /**
+     * Fetch the collection of Instances.  
+     * @return Collection<Instance>
+     * @throws Exception
+     */
+    public Collection<Instance> getInstanceList() throws Exception;
+}```
+
+Where each **Instance** object represents each unique host for each of your applications and clusters monitored by Turbine. 
+
+And the really important properties of **Instance** required by Turbine are 
+```java
+    public class Instance implements Comparable<Instance> {
+
+    private final String hostname; 
+    private final String cluster;
+    private final boolean isUp;
+    private final Map<String, String> attributes; 
+        .....
+```
+
+You can plugin your own InstanceDiscovery impl class, or use one of the simple implementations that are provided as defaults. See section below for using an existing impl of injecting your own. When writing your own, note the **cluster** param for the **Instance** obj here. This tells Turbine what cluster the host belongs to and hence Turbine can ensure that all metrics from this host get aggregated with all metrics from hosts that belong to the same cluster. 
+
+Hence the cluster param here **must** match one of the clusters that you configure for Turbine monitoring. See the above section on how to configure Turbine clusters. 
+
+### Plugging in your own InstanceDiscovery impl
+Use the config property **InstanceDiscovery.impl**
+Example 
+```
+InstanceDiscovery.impl=com.foo.bar.MyInstanceDiscovery.class
+```
+
+If this property is not set, then Turbine uses the **ConfigPropertyBasedDiscovery** impl described below. Turbine also has a simple **FileBasedInstanceDiscovery** impl described below. 
+
+### Important reminder!!
+Again, please note that if you provide your own impl, you need to ensure that you set the right **cluster** param when creating and returning a colleciton of **Instance** objects.
+ 
+## Provided implementations for InstanceDiscovery
 ### ConfigPropertyBasedDiscovery
 By default Turbine looks for **turbine.ConfigPropertyBasedDiscovery.default.instances** to be set to the comma separated list of host names. 
 
@@ -75,14 +114,14 @@ If you have your own clusters defined using the **turbine.aggregator.clusterConf
 turbine.ConfigPropertyBasedDiscovery.[ clusterName ].instances= [list of instances]
 ```
 
-e.g 
+Examples
 ```
-turbine.ConfigPropertyBasedDiscovery.prod.instances = [list of prod instances]
-turbine.ConfigPropertyBasedDiscovery.canary.instances = [list of canary instances]
-turbine.ConfigPropertyBasedDiscovery.test.instances = [list of test instances]
+turbine.ConfigPropertyBasedDiscovery.weather-svc-prod.instances = [list of prod instances]
+turbine.ConfigPropertyBasedDiscovery.weather-svc-canary.instances = [list of canary instances]
+turbine.ConfigPropertyBasedDiscovery.weather-svc-test.instances = [list of test instances]
 ```
 
-### FileBasedInstanceDiscovery config
+### FileBasedInstanceDiscovery impl
 
 Turbine provides a utility for providing your host names using a file as well. 
 First tell Turbine where to find the file 
@@ -93,3 +132,34 @@ and then tell Turbine to load the FileBasedInstanceDiscovery implementation
 ```
 InstanceDiscovery.impl=com.netflix.turbine.discovery.FileBasedInstanceDiscovery.class
 ``` 
+
+Your file format must look like this 
+```
+{weather-svc-hostname1},weather-svc-prod,up
+{weather-svc-hostname2},weather-svc-prod,down
+{weather-svc-hostname3},weather-svc-prod,up
+{weather-svc-hostname4},weather-svc-test,up
+{weather-svc-hostname5},weather-svc-canary,up
+    ...
+```
+
+Note the ***up/down*** status, this is used by Turbine to understand whether the host is available for streaming metrics or not. Turbine will disconnect from (or not connect to) instances which have status marked as ***down***
+
+### EurekaInstanceDiscovery impl
+
+Turbine provides a **Eureka** based implementation for InstanceDiscovery. See class [EurekaInstanceDiscovery](https://github.com/Netflix/Turbine/blob/master/turbine-contrib/src/main/java/com/netflix/turbine/discovery/EurekaInstanceDiscovery.java)
+
+First tell Turbine to load the EurekaInstanceDiscovery implementation
+```
+InstanceDiscovery.impl=com.netflix.turbine.discovery.EurekaInstanceDiscovery.class
+``` 
+
+#### Important note
+This impl uses the cluster name from the asg name retrieved from Eureka. Hence if you use this impl, then you need to ensure one of 2 things. 
+1. The asg name or your application vended by the Eureka client matches your configured Turbine cluster. 
+2. OR you can override the getCluster() method in the class to provide your own mechanism to do so.
+```java
+    protected String getClusterName(InstanceInfo iInfo) {
+        return iInfo.getASGName();
+    }
+```
