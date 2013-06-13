@@ -69,7 +69,8 @@ public interface InstanceDiscovery {
      * @throws Exception
      */
     public Collection<Instance> getInstanceList() throws Exception;
-}```
+}
+```
 
 Where each **Instance** object represents each unique host for each of your applications and clusters monitored by Turbine. 
 
@@ -81,7 +82,6 @@ And the really important properties of **Instance** required by Turbine are
     private final String cluster;
     private final boolean isUp;
     private final Map<String, String> attributes; 
-        .....
 ```
 
 You can plugin your own InstanceDiscovery impl class, or use one of the simple implementations that are provided as defaults. See section below for using an existing impl of injecting your own. When writing your own, note the **cluster** param for the **Instance** obj here. This tells Turbine what cluster the host belongs to and hence Turbine can ensure that all metrics from this host get aggregated with all metrics from hosts that belong to the same cluster. 
@@ -128,10 +128,11 @@ First tell Turbine where to find the file
 ```
 turbine.FileBasedInstanceDiscovery.filePath= [your file path]
 ```
+
 and then tell Turbine to load the FileBasedInstanceDiscovery implementation
 ```
 InstanceDiscovery.impl=com.netflix.turbine.discovery.FileBasedInstanceDiscovery.class
-``` 
+```
 
 Your file format must look like this 
 ```
@@ -152,12 +153,12 @@ Turbine provides a **Eureka** based implementation for InstanceDiscovery. See cl
 First tell Turbine to load the EurekaInstanceDiscovery implementation
 ```
 InstanceDiscovery.impl=com.netflix.turbine.discovery.EurekaInstanceDiscovery.class
-``` 
+```
 
 #### Important note
 This impl uses the cluster name from the asg name retrieved from Eureka. Hence if you use this impl, then you need to ensure one of 2 things. 
-1. The asg name or your application vended by the Eureka client matches your configured Turbine cluster. 
-2. OR you can override the getCluster() method in the class to provide your own mechanism to do so.
+* The asg name or your application vended by the Eureka client matches your configured Turbine cluster. 
+* OR you can override the getCluster() method in the class to provide your own mechanism to do so.
 ```java
     protected String getClusterName(InstanceInfo iInfo) {
         return iInfo.getASGName();
