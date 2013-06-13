@@ -4,35 +4,61 @@ Turbine uses [Archaius](https://github.com/Netflix/archaius) for it's configurat
 ##Turbine cluster configuration
 Turbine uses the concept of **clusters** which is just a group of servers that need to be monitored together. Turbine aggregates all metrics from a cluster of servers together, hence when you request the aggregate feed from Turbine, you need to specify the **cluster** query param. 
 
-Turbine can be used to monitor multiple clusters, and if you do not specify any, then it just groups all servers into the **default** cluster.  Here is some sample configuration 
+Think of clusters as the group of all your app servers deployed to an env such as test or prod. Most folks use a single cluster for a single application in each of their environments. Hence for the app **WeatherService**, the clusters tend to be **weather-svc-prod** and **weather-svc-test**. 
+
+When you want metrics for a specific cluster, you can connect to Turbine to get your metrics like so
 
 ```
-turbine.aggregator.clusterConfig=test,canary,prod
+curl "http://{turbine-hostname}:8080/turbine.stream?cluster=weather-svc-prod"
+curl "http://{turbine-hostname}:8080/turbine.stream?cluster=weather-svc-test"
+curl "http://{turbine-hostname}:8080/turbine.stream?cluster=weather-svc-canary"
+
+and so on..
+```
+####
+Here is how you tell Turbine what clusters are there in the system.
+```
+turbine.aggregator.clusterConfig=weather-svc-test,weather-svc-prod,weather-svc-canary
+```
+You can also have multiple clusters for the same app in the same environment, and Turbine will monitor each of your clusters individually. Hence you can have a setup like **weather-svc-prod-shard1** and **weather-svc-prod-shard2**. 
+
+Fetch these cluster metrics like so 
+
+```
+curl "http://{turbine-hostname}:8080/turbine.stream?cluster=weather-svc-prod-shard1"
+curl "http://{turbine-hostname}:8080/turbine.stream?cluster=weather-svc-prod-shard2"
 ```
 
-Using this, you can connect to Turbine to get your metrics like so
+Note that Turbine **will not** aggregate metrics from different clusters together into one group, since cluster is the grouping criteria used here. Hence you cannot get a single feed or even a union of feeds by requesting something like so 
 
 ```
-curl "http://localhost:8080/turbine.stream?cluster=test"
-curl "http://localhost:8080/turbine.stream?cluster=canary"
-curl "http://localhost:8080/turbine.stream?cluster=prod"
+curl "http://{turbine-hostname}:8080/turbine.stream?cluster=weather-svc-prod-shard1,weather-svc-prod-shard2"
 ```
 
 ## Host Connection URL config
-Turbine needs to know how to connect to your servers. You can have cluster specific connection config which take precedence over global config. Examples.
+Turbine needs to know how to connect to your servers. You do this using a connection url config property. You can have a global property that applies to all clusters, and you can also have a property for each cluster. The cluster specific property takes precedence over the global property. If it is absent, Turbine will just default to the global property. Examples.
 
 #### Global Config
 ```
 turbine.instanceUrlSuffix=:80/my.custom.stream
 ```
-
 #### Config only for canary cluster
 ```
-turbine.instanceUrlSuffix.canary=:80/my.custom.canary.stream
+turbine.instanceUrlSuffix.weather-svc-prod=:80/my.custom.canary.stream
 ```
-
 Note that these connection paths must be supported by your servers, else Turbine will not be able to connect to them. 
-
+Also note the colon and the port no included in the config. Turbine connects to your servers like so ...
+<code>
+    String url =  "http://"  + hostname + urlConfigProperty.get();
+</code>
+Hence if your connection url to your host was 
+```
+http://{weather-svc-hostname}:7080/weatherService/hystrix.stream
+``` 
+Then your url connection config should be 
+```
+turbine.instanceUrlSuffix=:7080/weatherService/hystrix.stream
+```
 
 ## InstanceDiscovery config
 
