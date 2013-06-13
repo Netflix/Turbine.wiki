@@ -5,7 +5,7 @@ Setting up Turbine is fairly easy. Turbine is setup to work directly with [Hystr
 ## Get a Hystrix server up and running
 Use the [Hystrix Getting Started Guide](https://github.com/Netflix/Hystrix/wiki/Getting-Started) in case you don't already have a server running Hystrix. 
 
-Note that when Turbine starts, it requires your Turbine enabled servers to be up and running. If they aren't it will just try to re-connect to your servers and you will not get any data. 
+Note that when Turbine starts, it requires your Hystrix enabled servers to be up and running. If they aren't it will just try to re-connect to your servers and you will not get any data. 
 
 Once this is done, you need to know what your hystrix server connection url is
 Example 
