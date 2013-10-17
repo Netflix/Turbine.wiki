@@ -131,7 +131,7 @@ turbine.FileBasedInstanceDiscovery.filePath= [your file path]
 
 and then tell Turbine to load the FileBasedInstanceDiscovery implementation
 ```
-InstanceDiscovery.impl=com.netflix.turbine.discovery.FileBasedInstanceDiscovery.class
+InstanceDiscovery.impl=com.netflix.turbine.discovery.FileBasedInstanceDiscovery
 ```
 
 Your file format must look like this 
