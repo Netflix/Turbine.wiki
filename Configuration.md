@@ -47,7 +47,7 @@ turbine.instanceUrlSuffix=:7080/my.custom.stream
 turbine.instanceUrlSuffix.weather-svc-prod=:7080/my.custom.canary.stream
 ```
 Note that these connection paths must be supported by your servers, else Turbine will not be able to connect to them. 
-Also note the colon and the port no included in the config. Turbine connects to your servers like so ...
+Also note the colon and the port number included in the config. Turbine connects to your servers like so ...
 ```java
     String url =  "http://"  + hostname + urlConfigProperty.get();
 ```
