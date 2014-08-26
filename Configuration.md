@@ -98,7 +98,7 @@ InstanceDiscovery.impl=com.foo.bar.MyInstanceDiscovery.class
 If this property is not set, then Turbine uses the **ConfigPropertyBasedDiscovery** impl described below. Turbine also has a simple **FileBasedInstanceDiscovery** impl described below. 
 
 ### Important reminder!!
-Again, please note that if you provide your own impl, you need to ensure that you set the right **cluster** param when creating and returning a colleciton of **Instance** objects.
+Again, please note that if you provide your own impl, you need to ensure that you set the right **cluster** param when creating and returning a collection of **Instance** objects.
  
 ## Provided implementations for InstanceDiscovery
 ### ConfigPropertyBasedDiscovery
