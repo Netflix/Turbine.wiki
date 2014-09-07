@@ -10,12 +10,12 @@
 
 #### Version 1.x
 
-* [Getting Started](https://github.com/Netflix/Turbine/wiki/Getting-Started-v1)
+* [Getting Started](https://github.com/Netflix/Turbine/wiki/Getting-Started-(1.x))
 
-* [Configuration](https://github.com/Netflix/Turbine/wiki/Configuration-v1)
+* [Configuration](https://github.com/Netflix/Turbine/wiki/Configuration-(1.x))
 
-* [Design And Architecture](https://github.com/Netflix/Turbine/wiki/Design-And-Architecture-v1)
+* [Design And Architecture](https://github.com/Netflix/Turbine/wiki/Design-And-Architecture-(1.x))
 
-* [Plugging InstanceDiscovery](https://github.com/Netflix/Turbine/wiki/Plugging-in-your-own-InstanceDiscovery-(v-1.x))
+* [Plugging InstanceDiscovery](https://github.com/Netflix/Turbine/wiki/Plugging-in-your-own-InstanceDiscovery-(1.x))
 
-* [End-to-End Examples](End-to-End Examples-v1])
+* [End-to-End Examples](End-to-End Examples-(1.x)])
