@@ -2,11 +2,11 @@
 
 #### Version 2.x
 
-* [How To Use](https://github.com/Netflix/Turbine/wiki/HowToUse)
+* [How To Use](https://github.com/Netflix/Turbine/wiki/How-To-Use)
 
-* [Data Format](https://github.com/Netflix/Turbine/wiki/DataFormat)
+* [Data Format](https://github.com/Netflix/Turbine/wiki/Data-Format)
 
-* [Stream Discovery](https://github.com/Netflix/Turbine/wiki/StreamDiscovery)
+* [Stream Discovery](https://github.com/Netflix/Turbine/wiki/Stream-Discovery)
 
 #### Version 1.x
 
