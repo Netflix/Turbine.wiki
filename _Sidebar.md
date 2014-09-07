@@ -1,11 +1,21 @@
 [Home](https://github.com/Netflix/Turbine/wiki/Home)
 
-[Getting Started](https://github.com/Netflix/Turbine/wiki/Getting-Started/)
+#### Version 2.x
 
-[Configuration](https://github.com/Netflix/Turbine/wiki/Configuration/)
+* [How To Use](https://github.com/Netflix/Turbine/wiki/HowToUse)
 
-[Design And Architecture](https://github.com/Netflix/Turbine/wiki/Design-And-Architecture/)
+* [Data Format](https://github.com/Netflix/Turbine/wiki/DataFormat)
 
-[Plugging InstanceDiscovery](https://github.com/Netflix/Turbine/wiki/Plugging-in-your-own-InstanceDiscovery)
+* [Stream Discovery](https://github.com/Netflix/Turbine/wiki/StreamDiscovery)
 
-[[End-to-End Examples]]
+#### Version 1.x
+
+* [Getting Started](https://github.com/Netflix/Turbine/wiki/Getting-Started-v1)
+
+* [Configuration](https://github.com/Netflix/Turbine/wiki/Configuration-v1)
+
+* [Design And Architecture](https://github.com/Netflix/Turbine/wiki/Design-And-Architecture-v1)
+
+* [Plugging InstanceDiscovery](https://github.com/Netflix/Turbine/wiki/Plugging-in-your-own-InstanceDiscovery-v1)
+
+* [End-to-End Examples](End-to-End Examples-v1])
