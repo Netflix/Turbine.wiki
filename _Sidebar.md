@@ -18,4 +18,4 @@
 
 * [Plugging InstanceDiscovery](https://github.com/Netflix/Turbine/wiki/Plugging-in-your-own-InstanceDiscovery-(1.x))
 
-* [End-to-End Examples](End-to-End Examples-(1.x)])
+* [End-to-End Examples](https://github.com/Netflix/Turbine/wiki/End-to-End Examples-(1.x))
