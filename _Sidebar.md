@@ -16,6 +16,6 @@
 
 * [Design And Architecture](https://github.com/Netflix/Turbine/wiki/Design-And-Architecture-v1)
 
-* [Plugging InstanceDiscovery](https://github.com/Netflix/Turbine/wiki/Plugging-in-your-own-InstanceDiscovery-v1)
+* [Plugging InstanceDiscovery](https://github.com/Netflix/Turbine/wiki/Plugging-in-your-own-InstanceDiscovery-(v-1.x))
 
 * [End-to-End Examples](End-to-End Examples-v1])
