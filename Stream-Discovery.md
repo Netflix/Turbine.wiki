@@ -1,0 +1,1 @@
+As of Turbine 2 Developer Preview 1 only Eureka is supported. Turbine 1 supports AWS and Zookeeper. Contributions for re-adding support for these (or others) are welcome.
