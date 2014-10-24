@@ -31,4 +31,4 @@ and then call
 TurbineInit.init();
 ```
 
-Don't forget to tell Turbine how to connect to your hosts. This is covered in the [Configuration section](https://github.com/Netflix/Turbine/wiki/Configuration)
+Don't forget to tell Turbine how to connect to your hosts. This is covered in the [Configuration section](https://github.com/Netflix/Turbine/wiki/Configuration-(1.x))
