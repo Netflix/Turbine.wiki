@@ -58,7 +58,7 @@ The config property with an example is
 ```
 turbine.aggregator.clusterConfig=myFirstHystrixCluster
 ```
-For more details see the [Turbine cluster config section](https://github.com/Netflix/Turbine/wiki/Configuration#turbine-cluster-configuration)
+For more details see the [Turbine cluster config section](https://github.com/Netflix/Turbine/wiki/Configuration-(1.x)#turbine-cluster-configuration)
 
 #### Step 2. Next tell Turbine how to connect to each of your servers 
 Assuming your hystrix connection url is something like this 
@@ -70,7 +70,7 @@ Your connection url config will look like
 turbine.instanceUrlSuffix=:7080/myHystrixEnabledService/hystrix.stream
 ```
 
-You can also have different connection paths to different services for different clusters. For more details see the [url connection config section](https://github.com/Netflix/Turbine/wiki/Configuration#host-connection-url-config)
+You can also have different connection paths to different services for different clusters. For more details see the [url connection config section](https://github.com/Netflix/Turbine/wiki/Configuration-(1.x)#host-connection-url-config)
 
 #### Step 3.  Tell Turbine what hosts belong to your cluster(s)
 The **InstanceDiscovery** component gives Turbine the list of your servers. You need to provide an impl for InstanceDiscovery. Turbine ships with a few simple implementations 
@@ -78,7 +78,7 @@ The **InstanceDiscovery** component gives Turbine the list of your servers. You 
 * Instance list from a file
 * Instance list from Eureka
 
-For more details see [InstanceDiscovery config section](https://github.com/Netflix/Turbine/wiki/Configuration#instancediscovery-config) for how to do this. 
+For more details see [InstanceDiscovery config section](https://github.com/Netflix/Turbine/wiki/Configuration-(1.x)#instancediscovery-config) for how to do this. 
 
 
 ## Start Turbine
